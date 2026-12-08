@@ -24,6 +24,30 @@
           "value": "该问题考察每个子代数存在内在自然基的性质能否在逐分量相乘的直和下保留。直和中的子代数可以耦合两个因子，使一组自然基必须同时满足两个分量的正交条件。"
         }
       },
+      "review": {
+        "boundary_cases": "Fin 0 admits a zero factor, for which the direct sum is isomorphic to the other factor. The submodule quantifiers include zero and the whole space. The target allows characteristic two and degenerate factors.",
+        "correspondence": {
+          "conclusion": "The componentwise direct sum is hereditary. Negation of this proposition answers the source question negatively.",
+          "correspondence": "Transport along coordinate isomorphisms preserves closed subspaces, products and natural bases, so products on Fin m → K and Fin n → K cover all finite-dimensional factors. Bilinearity and zero mixed basis products imply commutativity. Joining the two factor bases gives a natural basis of the direct sum.",
+          "definitions": "A natural basis has zero products between distinct basis vectors. Heredity requires every multiplication-closed linear subspace to have its own natural basis for the inherited product. The direct sum is the vector-space product with componentwise multiplication.",
+          "hypotheses": "Both finite-dimensional factors are hereditary evolution algebras over the same field of arbitrary characteristic.",
+          "reviewer": "site-review-bFUhRw8CO1SbXXXG61WGKlSENKEZObbKdKGUn24iYIo",
+          "scope": "The target covers the direct-sum preservation clause. Classification, graph detection, tensor-product preservation and ideals are separate clauses. The independently numbered tensor-product item uses tensor multiplication.",
+          "source_statement": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1, §2.2.2, Question 12 (Hereditary evolution algebras), p. 22, direct-sum clause of the third sentence. https://arxiv.org/html/2610.22248v1#Thmquestion12 The authors ask “Characterise the evolution algebras all of whose subalgebras are evolution algebras. Is this property detected by the graphs? Is it preserved by tensor products and direct sums? What about ideals?”"
+        },
+        "dependencies": "The frozen target imports Mathlib submodule equivalences, bases, bilinear maps and linear products. The TrureTuring disproof applies the pinned result to the definitionally equal target.",
+        "domains": "A common field K and all finite dimensions, with bilinear products on both factors. Submodule quantification covers every linear subspace closed under the inherited multiplication.",
+        "evidence": {
+          "audit_sha256": "990812ff843b1de194d533c924288a838be7fe0651ba3b6df683fdd28f39957b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be123c45d1a708ef03f7aa5f32483b491f5de84a79f277b9a5efc2f2ed89c83e"
+        },
+        "nonvacuity": "Zero multiplication on any finite-dimensional space and its subspaces admits natural bases. The fixed disproof supplies two hereditary factors with nonzero multiplication over ℚ and proves every antecedent.",
+        "preparer": "site-publication-f970a12a8067437710c851d6d7f6d32bf88291a0",
+        "reviewer": "site-review-bFUhRw8CO1SbXXXG61WGKlSENKEZObbKdKGUn24iYIo",
+        "source_sha256": "5ea12a8c22cfedbbd659933c5112e2d6a406c8f0849726f7efa437faa09faa74",
+        "target_digest": "d905d17cc64549092bccb2123b03d36073a7a3077ea7e9327c9479fe192af79d"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "f970a12a8067437710c851d6d7f6d32bf88291a0",
         "sha256": "5ea12a8c22cfedbbd659933c5112e2d6a406c8f0849726f7efa437faa09faa74"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d905d17cc64549092bccb2123b03d36073a7a3077ea7e9327c9479fe192af79d"
     }
   }
