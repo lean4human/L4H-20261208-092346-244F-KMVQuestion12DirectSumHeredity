@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-092346-244F-KMVQuestion12DirectSumHeredity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K$ be a field. A finite-dimensional evolution algebra over $K$ is a $K$-vector space with a bilinear multiplication and a natural basis $(e_i)$ satisfying $e_i e_j=0$ whenever $i\\ne j$. Such a multiplication is commutative. A subalgebra is a $K$-linear subspace $S$ closed under multiplication, with the inherited product. Call an evolution algebra hereditary if every such $S$, including the zero subspace and the whole space, has a natural basis for its inherited product.\n\nIs the following assertion true? For every field $K$ and every pair of finite-dimensional hereditary evolution algebras $A,B$ over $K$, their direct sum $A\\oplus B$ is hereditary. Its multiplication is\n$$\n(a,b)(a',b')=(aa',bb').\n$$",
+          "title": "Direct sums of hereditary evolution algebras (Kaygorodov–Martín González–Viruel, Question 12)",
+          "value": "The question asks whether the existence of an intrinsic natural basis in every subalgebra is stable under componentwise multiplication on a direct sum. Subalgebras of the sum can couple the two factors and impose simultaneous orthogonality conditions."
+        },
+        "zh": {
+          "statement": "设 $K$ 为域。$K$ 上的有限维演化代数是带有双线性乘法的 $K$ 向量空间，并有一组自然基 $(e_i)$，使得 $i\\ne j$ 时 $e_i e_j=0$。这种乘法满足交换律。子代数是对乘法封闭的 $K$ 线性子空间 $S$，乘法由原代数限制而来。如果每个这样的 $S$ 对继承的乘法都有自己的自然基，就称原演化代数为遗传演化代数。这里包括零子空间和整个空间。\n\n下列断言是否成立？对任意域 $K$ 和其上任意两个有限维遗传演化代数 $A,B$，直和 $A\\oplus B$ 是遗传演化代数。直和的乘法为\n$$\n(a,b)(a',b')=(aa',bb').\n$$",
+          "title": "遗传演化代数的直和（Kaygorodov、Martín González 与 Viruel 第 12 问）",
+          "value": "该问题考察每个子代数存在内在自然基的性质能否在逐分量相乘的直和下保留。直和中的子代数可以耦合两个因子，使一组自然基必须同时满足两个分量的正交条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.2.2, Question 12 (Hereditary evolution algebras), p. 22, direct-sum part of the third sentence. Definitions and finite-dimensional convention in §1.1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Kaygorodov, Martín González and Viruel pose the direct-sum question in the survey. Camacho, Khudoyberdiyev and Omirov study the stronger basis-extension property P. Their Example 3.5 concerns its failure under direct sums, and the displayed subalgebra has its own natural basis. García-Martínez and Pérez-Rodríguez distinguish the subalgebra notions. Ladra and Pérez-Rodríguez prove heredity for regular evolution algebras in Theorem 2, which gives preservation for a pair of regular factors since their direct sum is regular. The TrureTuring contributors settle the general direct-sum clause negatively. At revision 319003fd4fb142c40fd66dcc33ac1295944461b1, DirectSumHeredityRefutation.result uses hereditary rational factors of dimensions 4 and 3 and a closed subspace of their sum with no intrinsic natural basis.",
+        "revision": "f970a12a8067437710c851d6d7f6d32bf88291a0",
+        "sha256": "5ea12a8c22cfedbbd659933c5112e2d6a406c8f0849726f7efa437faa09faa74"
+      },
+      "state": "preparing",
+      "target_digest": "d905d17cc64549092bccb2123b03d36073a7a3077ea7e9327c9479fe192af79d"
+    }
+  }
 }
