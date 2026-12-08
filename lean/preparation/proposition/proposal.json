@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The two factors are over the same field $K$, of arbitrary characteristic. Their dimensions $m,n$ range over all nonnegative integers.",
+      "id": "field-and-dimension",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] (m n : ℕ)\n    (μ : (Fin m → K) →ₗ[K] (Fin m → K) →ₗ[K] (Fin m → K))\n    (ν : (Fin n → K) →ₗ[K] (Fin n → K) →ₗ[K] (Fin n → K)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite-dimensional evolution algebra over $K$ is a $K$-vector space with a bilinear multiplication and a natural basis $(e_i)$ satisfying $e_i e_j=0$ whenever $i\\ne j$. Such a multiplication is commutative.",
+      "id": "natural-basis",
+      "lean_fragment": "def KMVQuestion12.IsEvolutionAlgebra {K V : Type} [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  (∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι K V), ∀ i j, i ≠ j → μ (b i) (b j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subalgebra is a $K$-linear subspace $S$ closed under multiplication, with the inherited product. Call an evolution algebra hereditary if every such $S$, including the zero subspace and the whole space, has a natural basis for its inherited product.",
+      "id": "hereditary",
+      "lean_fragment": "def KMVQuestion12.Hereditary {K V : Type} [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  ∀ (S : Submodule K V) (closed : ∀ (x y : V), x ∈ S → y ∈ S → μ x y ∈ S),\n    KMVQuestion12.IsEvolutionAlgebra (KMVQuestion12.inheritedProduct μ S closed)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following assertion true? For every field $K$ and every pair of finite-dimensional hereditary evolution algebras $A,B$ over $K$, their direct sum $A\\oplus B$ is hereditary. Its multiplication is\n$$\n(a,b)(a',b')=(aa',bb').\n$$",
+      "id": "direct-sum",
+      "lean_fragment": "def KMVQuestion12.directSumProduct {K V W : Type} [Field K]\n    [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]\n    (μ : V →ₗ[K] V →ₗ[K] V) (ν : W →ₗ[K] W →ₗ[K] W) :\n    (V × W) →ₗ[K] (V × W) →ₗ[K] (V × W) :=\n  (LinearMap.prodMapLinear K V W V W (S := K)).comp (μ.prodMap ν)\n\n/-- The affirmative direct-sum assertion of arXiv:2610.22248v1, Question 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] (m n : ℕ)\n    (μ : (Fin m → K) →ₗ[K] (Fin m → K) →ₗ[K] (Fin m → K))\n    (ν : (Fin n → K) →ₗ[K] (Fin n → K) →ₗ[K] (Fin n → K)),\n    KMVQuestion12.IsEvolutionAlgebra μ → KMVQuestion12.IsEvolutionAlgebra ν →\n      KMVQuestion12.Hereditary μ → KMVQuestion12.Hereditary ν →\n        KMVQuestion12.Hereditary (KMVQuestion12.directSumProduct μ ν)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f970a12a8067437710c851d6d7f6d32bf88291a0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states direct-sum preservation for two finite-dimensional factors over an arbitrary common field. The TrureTuring disproof gives hereditary rational factors of dimensions four and three with a closed subspace of their sum that has no natural basis.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel pose the question in arXiv:2610.22248v1 (15 October 2026). Ladra and Pérez-Rodríguez establish intrinsic heredity for regular algebras. The TrureTuring contributors refute the general direct-sum assertion in DirectSumHeredityRefutation.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Question 12 asks whether a componentwise direct sum preserves the existence of an intrinsic natural basis in every multiplication-closed subspace. Subalgebras of a direct sum can couple the two factor products.",
+      "statement": "Let $K$ be a field. A finite-dimensional evolution algebra over $K$ is a $K$-vector space with a bilinear multiplication and a natural basis $(e_i)$ satisfying $e_i e_j=0$ whenever $i\\ne j$. Such a multiplication is commutative. A subalgebra is a $K$-linear subspace $S$ closed under multiplication, with the inherited product. Call an evolution algebra hereditary if every such $S$, including the zero subspace and the whole space, has a natural basis for its inherited product.\n\nIs the following assertion true? For every field $K$ and every pair of finite-dimensional hereditary evolution algebras $A,B$ over $K$, their direct sum $A\\oplus B$ is hereditary. Its multiplication is\n$$\n(a,b)(a',b')=(aa',bb').\n$$",
+      "title": "Direct sums of hereditary evolution algebras (Kaygorodov–Martín González–Viruel, Question 12)"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述任意共同底域上两个有限维因子的直和保留性。TrureTuring 给出的有理数域反例中，两个遗传因子的维数分别为四和三，它们的直和含有一个没有自然基的乘法封闭子空间。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González 与 Antonio Viruel 在 arXiv:2610.22248v1（2026 年 10 月 15 日）提出此问。Ladra 与 Pérez-Rodríguez 证明正则演化代数的遗传性。TrureTuring 贡献者在固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 DirectSumHeredityRefutation.result 中否证一般直和断言。",
+      "motivation": "第 12 问询问每个乘法封闭子空间都有内在自然基的性质能否在逐分量相乘的直和下保留。直和的子代数可以耦合两个因子的乘法。",
+      "statement": "设 $K$ 为域。$K$ 上的有限维演化代数是带有双线性乘法的 $K$ 向量空间，并有一组自然基 $(e_i)$，使得 $i\\ne j$ 时 $e_i e_j=0$。这种乘法满足交换律。子代数是对乘法封闭的 $K$ 线性子空间 $S$，乘法由原代数限制而来。如果每个这样的 $S$ 对继承的乘法都有自己的自然基，就称原演化代数为遗传演化代数。这里包括零子空间和整个空间。\n\n下列断言是否成立？对任意域 $K$ 和其上任意两个有限维遗传演化代数 $A,B$，直和 $A\\oplus B$ 是遗传演化代数。直和的乘法为\n$$\n(a,b)(a',b')=(aa',bb').\n$$",
+      "title": "遗传演化代数的直和（Kaygorodov、Martín González 与 Viruel 第 12 问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-092346-244F-KMVQuestion12DirectSumHeredity",
+  "review_scope": {
+    "boundary_cases": "Fin 0 admits a zero factor, for which the direct sum is isomorphic to the other factor. The submodule quantifiers include zero and the whole space. The target allows characteristic two and degenerate factors.",
+    "correspondence": {
+      "conclusion": "The componentwise direct sum is hereditary. Negation of this proposition answers the source question negatively.",
+      "correspondence": "Transport along coordinate isomorphisms preserves closed subspaces, products and natural bases, so products on Fin m → K and Fin n → K cover all finite-dimensional factors. Bilinearity and zero mixed basis products imply commutativity. Joining the two factor bases gives a natural basis of the direct sum.",
+      "definitions": "A natural basis has zero products between distinct basis vectors. Heredity requires every multiplication-closed linear subspace to have its own natural basis for the inherited product. The direct sum is the vector-space product with componentwise multiplication.",
+      "hypotheses": "Both finite-dimensional factors are hereditary evolution algebras over the same field of arbitrary characteristic.",
+      "reviewer": "site-review-bFUhRw8CO1SbXXXG61WGKlSENKEZObbKdKGUn24iYIo",
+      "scope": "The target covers the direct-sum preservation clause. Classification, graph detection, tensor-product preservation and ideals are separate clauses. The independently numbered tensor-product item uses tensor multiplication.",
+      "source_statement": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1, §2.2.2, Question 12 (Hereditary evolution algebras), p. 22, direct-sum clause of the third sentence. https://arxiv.org/html/2610.22248v1#Thmquestion12 The authors ask “Characterise the evolution algebras all of whose subalgebras are evolution algebras. Is this property detected by the graphs? Is it preserved by tensor products and direct sums? What about ideals?”"
+    },
+    "dependencies": "The frozen target imports Mathlib submodule equivalences, bases, bilinear maps and linear products. The TrureTuring disproof applies the pinned result to the definitionally equal target.",
+    "domains": "A common field K and all finite dimensions, with bilinear products on both factors. Submodule quantification covers every linear subspace closed under the inherited multiplication.",
+    "nonvacuity": "Zero multiplication on any finite-dimensional space and its subspaces admits natural bases. The fixed disproof supplies two hereditary factors with nonzero multiplication over ℚ and proves every antecedent.",
+    "preparer": "site-publication-f970a12a8067437710c851d6d7f6d32bf88291a0",
+    "reviewer": "site-review-bFUhRw8CO1SbXXXG61WGKlSENKEZObbKdKGUn24iYIo",
+    "source_sha256": "5ea12a8c22cfedbbd659933c5112e2d6a406c8f0849726f7efa437faa09faa74",
+    "target_digest": "d905d17cc64549092bccb2123b03d36073a7a3077ea7e9327c9479fe192af79d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2610.22248v1, §2.2.2, Question 12 (Hereditary evolution algebras), p. 22, direct-sum part of the third sentence. Definitions and finite-dimensional convention in §1.1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Kaygorodov, Martín González and Viruel pose the direct-sum question in the survey. Camacho, Khudoyberdiyev and Omirov study the stronger basis-extension property P. Their Example 3.5 concerns its failure under direct sums, and the displayed subalgebra has its own natural basis. García-Martínez and Pérez-Rodríguez distinguish the subalgebra notions. Ladra and Pérez-Rodríguez prove heredity for regular evolution algebras in Theorem 2, which gives preservation for a pair of regular factors since their direct sum is regular. The TrureTuring contributors settle the general direct-sum clause negatively. At revision 319003fd4fb142c40fd66dcc33ac1295944461b1, DirectSumHeredityRefutation.result uses hereditary rational factors of dimensions 4 and 3 and a closed subspace of their sum with no intrinsic natural basis.",
+    "revision": "f970a12a8067437710c851d6d7f6d32bf88291a0",
+    "sha256": "5ea12a8c22cfedbbd659933c5112e2d6a406c8f0849726f7efa437faa09faa74"
+  },
+  "source_digest": "5ea12a8c22cfedbbd659933c5112e2d6a406c8f0849726f7efa437faa09faa74",
+  "sources": {
+    "README.md": {
+      "sha256": "5ea12a8c22cfedbbd659933c5112e2d6a406c8f0849726f7efa437faa09faa74"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Module.Submodule.Equiv\nimport Mathlib.LinearAlgebra.Basis.Basic\nimport Mathlib.LinearAlgebra.BilinearMap\nimport Mathlib.LinearAlgebra.Prod\n\n/-- An evolution algebra admits a basis with zero products between distinct basis vectors. -/\ndef KMVQuestion12.IsEvolutionAlgebra {K V : Type} [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  (∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι K V), ∀ i j, i ≠ j → μ (b i) (b j) = 0\n\n/-- Restrict the given multiplication to a multiplication-closed subspace. -/\nnoncomputable def KMVQuestion12.inheritedProduct {K V : Type} [Field K] [AddCommGroup V]\n    [Module K V] (μ : V →ₗ[K] V →ₗ[K] V)\n    (S : Submodule K V) (closed : ∀ (x y : V), x ∈ S → y ∈ S → μ x y ∈ S) :\n    S →ₗ[K] S →ₗ[K] S :=\n  (μ.domRestrict₁₂ S S).codRestrict₂ S.subtype Subtype.val_injective\n    (fun x y => ⟨⟨μ x.val y.val, closed x.val y.val x.property y.property⟩, rfl⟩)\n\n/-- Heredity requires an intrinsic natural basis in every subalgebra. -/\ndef KMVQuestion12.Hereditary {K V : Type} [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  ∀ (S : Submodule K V) (closed : ∀ (x y : V), x ∈ S → y ∈ S → μ x y ∈ S),\n    KMVQuestion12.IsEvolutionAlgebra (KMVQuestion12.inheritedProduct μ S closed)\n\n/-- A two-factor direct sum multiplies componentwise. -/\ndef KMVQuestion12.directSumProduct {K V W : Type} [Field K]\n    [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]\n    (μ : V →ₗ[K] V →ₗ[K] V) (ν : W →ₗ[K] W →ₗ[K] W) :\n    (V × W) →ₗ[K] (V × W) →ₗ[K] (V × W) :=\n  (LinearMap.prodMapLinear K V W V W (S := K)).comp (μ.prodMap ν)\n\n/-- The affirmative direct-sum assertion of arXiv:2610.22248v1, Question 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] (m n : ℕ)\n    (μ : (Fin m → K) →ₗ[K] (Fin m → K) →ₗ[K] (Fin m → K))\n    (ν : (Fin n → K) →ₗ[K] (Fin n → K) →ₗ[K] (Fin n → K)),\n    KMVQuestion12.IsEvolutionAlgebra μ → KMVQuestion12.IsEvolutionAlgebra ν →\n      KMVQuestion12.Hereditary μ → KMVQuestion12.Hereditary ν →\n        KMVQuestion12.Hereditary (KMVQuestion12.directSumProduct μ ν)\n",
+    "state": "preparing",
+    "target_digest": "d905d17cc64549092bccb2123b03d36073a7a3077ea7e9327c9479fe192af79d"
+  },
+  "target_id": "proposition"
+}

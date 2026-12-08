@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero dimensions and arbitrary characteristics are included.",
+      "clause": "field-and-dimension",
+      "conclusion": "The product space and its subspaces use that same scalar field.",
+      "definitions": "Coordinate spaces represent every finite-dimensional vector space via a choice of basis.",
+      "dependencies": "Lean and Mathlib Fin, Field and LinearMap.",
+      "hypotheses": "Both bilinear products use the same field and their respective coordinate spaces.",
+      "nonvacuity": "Every field supports admissible zero multiplications. The fixed counterexample uses ℚ.",
+      "quantifiers": "One universally quantified field K and independent dimensions m,n ∈ ℕ.",
+      "scope_and_credit": "The three survey authors give these conventions in §1.1, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty basis works in dimension zero. Squares may vanish. Associativity and a unit are unnecessary.",
+      "clause": "natural-basis",
+      "conclusion": "The same criterion applies to each inherited subspace product.",
+      "definitions": "Module.Basis supplies spanning and independence. The mixed-product condition implies commutativity by bilinearity.",
+      "dependencies": "Mathlib Module.Basis and bilinear LinearMap.",
+      "hypotheses": "Both factor multiplications must satisfy this predicate.",
+      "nonvacuity": "Every basis is natural for zero multiplication. The rational factors have natural bases.",
+      "quantifiers": "The basis is existential. All distinct basis indices must have zero mixed product.",
+      "scope_and_credit": "The survey defines a natural basis in §1.1. Its §1.4.1 discusses a separate extension condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and whole-space subalgebras are included. An intrinsic natural basis suffices.",
+      "clause": "hereditary",
+      "conclusion": "Each such S is an evolution algebra under its inherited product.",
+      "definitions": "inheritedProduct restricts both inputs and the output to S. The basis is a basis of S.",
+      "dependencies": "Submodule, restriction of bilinear maps and the natural-basis predicate.",
+      "hypotheses": "Closure is checked for every pair of vectors in S.",
+      "nonvacuity": "Zero multiplication is hereditary. The rational counterexample factors have orthogonal natural bases on all closed subspaces.",
+      "quantifiers": "Every multiplication-closed linear subspace is quantified.",
+      "scope_and_credit": "Question 12 defines the intrinsic property in its first sentence. Camacho–Khudoyberdiyev–Omirov Example 3.5 concerns basis extension, and the displayed subalgebra has its own natural basis. García-Martínez–Pérez-Rodríguez distinguish these predicates explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero factor reduces to the other factor. Binary preservation would iterate to finite sums because the joined bases are natural.",
+      "clause": "direct-sum",
+      "conclusion": "Every closed subspace of their direct sum is an evolution algebra. The full negative answer negates this implication.",
+      "definitions": "directSumProduct μ ν multiplies (a,b) and (a′,b′) as (μ a a′,ν b b′). The two-factor direct sum has underlying space V × W.",
+      "dependencies": "Mathlib LinearMap.prodMapLinear and LinearMap.prodMap give the componentwise product.",
+      "hypotheses": "Both factors are evolution algebras and both are hereditary.",
+      "nonvacuity": "The fixed result supplies hereditary rational factors of dimensions four and three and a coupled closed subspace without a natural basis.",
+      "quantifiers": "The implication is universal over the common field, both dimensions and both bilinear products.",
+      "scope_and_credit": "Ladra–Pérez-Rodríguez Theorem 2 gives the regular-factor case since a sum of regular factors is regular. The fixed TrureTuring theorem supplies the general disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be123c45d1a708ef03f7aa5f32483b491f5de84a79f277b9a5efc2f2ed89c83e",
+  "repository": "lean4human/L4H-20261208-092346-244F-KMVQuestion12DirectSumHeredity",
+  "reviewer_operation": "site-review-bFUhRw8CO1SbXXXG61WGKlSENKEZObbKdKGUn24iYIo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed PDF and HTML give the same Question 12. Section 1.1 sets the field and finite-dimensional convention, and the first sentence of Question 12 fixes the property referred to in the third. This registration states the complete direct-sum implication for arbitrary common fields and all finite-dimensional factors. The tensor operation and the classification, graph and ideal questions have distinct scopes. The three cited works corroborate the intrinsic and extendable basis distinction and the regular special case. The fixed TrureTuring theorem supplies the complete disproof.",
+  "source_digest": "5ea12a8c22cfedbbd659933c5112e2d6a406c8f0849726f7efa437faa09faa74",
+  "target_id": "proposition"
+}
